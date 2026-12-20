@@ -73,6 +73,9 @@ h1 svg{position:absolute;right:-.82em;top:.05em;width:.6em;color:var(--orange);o
 .tag{position:absolute;bottom:6%;right:7%;font:5.7cqw/1 Hand,cursive;color:white;transform:rotate(-10deg);animation:pop .48s .68s var(--spring) both;padding:0 .34em .14em .22em}
 .tag:before{content:'';position:absolute;inset:-4% -4% -9%;background:#1730bc;z-index:-1;clip-path:polygon(2% 9%,11% 9%,3% 6%,77% 3%,100% 0,98% 13%,100% 15%,96% 32%,99% 34%,96% 59%,97% 62%,94% 80%,98% 85%,91% 87%,95% 91%,11% 100%,2% 98%,5% 90%,0 88%,4% 71%,0 65%,3% 55%,1% 52%,4% 30%,0 26%)}
 .tag svg{position:absolute;left:8%;top:84%;width:82%;overflow:visible}
+.intro .strip{font-size:.69em}
+.note{font:clamp(20px,2.05cqw,39px)/1.15 Hand,cursive;margin:2.7cqw 0 2.5cqw;transform:rotate(-1.6deg);animation:up .5s .3s both;text-wrap:balance}
+.intro .sticker.book{position:absolute;width:79%;left:10.5%;top:10.5%;transform:rotate(-4deg);animation:pop .9s var(--spring) .2s both;filter:drop-shadow(0 1.1cqw .75cqw #10195c40)}
 @keyframes slam{from{opacity:0;translate:-7% 15%;scale:1.13}}
 @keyframes up{from{opacity:0;translate:0 15px}}
 @keyframes pop{from{opacity:0;scale:.35;rotate:-12deg}}
@@ -175,6 +178,7 @@ article p{margin:10px 0 0}
   .tag{font-size:8cqw}
   .cover{display:flex;flex-direction:column}
   .facts{order:2;font-size:3.55cqw;gap:2cqw;margin:4cqw auto 5cqw}
+  .note{order:2;font-size:clamp(20px,5.2cqw,28px);margin:0 auto 5cqw;text-align:center}
   .go{order:3;pointer-events:auto}
   .go .primary{font-size:5.5cqw}
   .go>svg{display:none}
@@ -512,6 +516,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button data-do="topics"><i data-icon="grid"></i>Разделы квиза</button></footer>
 </div>
 <dialog aria-labelledby="modalName"></dialog>
+<template id="intro">
+<section class="cover intro">
+<div class="copy">
+<h1><span>Сделал<svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M8 41Q14 24 26 6M24 50L59 24M35 64L65 60"/></svg></span>
+<span>Александр</span>
+<span class="strip">Музафаров</span></h1>
+<p class="note">Квиз по основам российской государственности</p>
+<div class="go"><button class="primary" data-do="open">Дальше<i data-icon="arrow"></i></button>
+<svg viewBox="0 0 148 72" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M142 6C142 60 59 44 83 21C104 0 125 85 10 46M28 37L6 45L21 64"/></svg></div>
+</div>
+<div class="visual" aria-hidden="true">
+<div class="art">
+<div class="sun"></div>
+<svg class="orbit" viewBox="0 0 640 640" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+<path d="M-78 133C40 1 437 -64 589 111S622 520 509 602" stroke-dasharray="8 10" opacity=".8"/>
+<path d="M41 207l44-35-16 58-19-60 53 33-62 4M580 405l19 13 22-32-14 40 27 16-33-4-10 29-3-31-30-10 31-4z" stroke-width="3.3" stroke-linejoin="round"/>
+<path d="M342 69l7-21 7 20 20 4-20 4-7 21-7-21-19-4Z" fill="white"/>
+</svg>
+<svg class="sputnik" viewBox="0 0 170 130" aria-hidden="true">
+<defs><radialGradient id="metal2" cx=".28" cy=".26" r=".8"><stop stop-color="white"/><stop offset=".18" stop-color="#ddd"/><stop offset=".46" stop-color="#999"/><stop offset=".72" stop-color="#222"/><stop offset=".84" stop-color="#444"/><stop offset="1" stop-color="#ccc"/></radialGradient></defs>
+<g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M71 35L159 106M46 57L104 124M50 54L129 116M72 21L165 75"/><circle cx="45" cy="39" r="33" fill="url(#metal2)"/></g>
+<g stroke="#151515" stroke-width="1.8" fill="none"><path d="M75 38L159 106M51 62L104 124M60 62L129 116M73 22L165 75"/><circle cx="45" cy="39" r="31"/><path d="M61 13C40 14 14 43 23 61M65 16C44 16 17 47 26 64"/><path stroke-width="4" d="M75 38L91 51M51 62L64 78M60 62L80 78M73 22L94 34"/></g></svg>
+<div class="sticker book" style="--x:100%;--y:0%"></div>
+<div class="tag">Знакомьтесь!<svg viewBox="0 0 250 30"><path d="M6 17 Q83 -1 239 12 Q100 11 67 25" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+</div>
+</div>
+</section>
+</template>
 <template id="cover">
 <section class="cover">
 <div class="copy">
@@ -646,10 +678,13 @@ function show(html){
 function home(){
   mode='home';show(document.querySelector('#cover').innerHTML)
 }
+function intro(){
+  mode='intro';show(document.querySelector('#intro').innerHTML)
+}
 document.addEventListener('fullscreenchange',controls);
-controls();home();
+controls();intro();
 document.addEventListener('pointermove',e=>{
-  if(mode!=='home'||reduce.matches||modal.open)return;
+  if(!['home','intro'].includes(mode)||reduce.matches||modal.open)return;
   const art=stage.querySelector('.art');
   if(art)art.style.transform='translate('+((e.clientX/innerWidth-.5)*14)+'px,'+((e.clientY/innerHeight-.5)*10)+'px)'
 });
@@ -770,6 +805,7 @@ function change(action){
 }
 const actions={
  home:()=>change(home),confirm:()=>{modal.close();pending()},close:()=>modal.close(),
+ open:()=>home(),
  start:()=>change(()=>start(questions)),
  topic:b=>change(()=>start(group(+b.dataset.idx))),
  retry:()=>start(errors(),true),again:()=>{modal.close();start(againDeck)},review,
@@ -797,7 +833,9 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  if(modal.open||mode!=='quiz'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(modal.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(mode==='intro'&&!e.target.closest('button')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();home();return}
+  if(mode!=='quiz')return;
   if(['1','2','3','4'].includes(e.key))answer(+e.key-1);
   if(e.key==='Enter'&&answered&&!e.target.closest('button')){e.preventDefault();actions.next()}
 });
